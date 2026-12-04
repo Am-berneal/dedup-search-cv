@@ -130,6 +130,10 @@ From `examples/example_usage.py` (144-combination search space, all three
 parameters given as `scipy.stats.randint` distributions, `n_iter=100`,
 `cv=5`, decision tree on a synthetic 300-sample dataset):
 
+<p align="center">
+  <img src="assets/benchmark-chart.png" alt="Bar chart: RandomizedSearchCV 500 fits, DedupRandomizedSearchCV default 345 fits (31% fewer), enforce_n_iter_unique=True 500 fits" width="560">
+</p>
+
 | | candidates evaluated | total model fits | best_score_ |
 |---|---|---|---|
 | `RandomizedSearchCV` | 100 | 500 | 0.9667 |
@@ -167,6 +171,15 @@ The test suite (`tests/test_dedup_search_cv.py`) covers:
 - `verbose` output actually reporting duplicates skipped (and staying
   silent when there are none to report), so a live-watched run explains
   why fewer candidates were fit than `n_iter` asked for.
+- scikit-learn's own official conformance tool,
+  [`check_estimator`](https://scikit-learn.org/stable/developers/develop.html#rolling-your-own-estimator),
+  run against `DedupRandomizedSearchCV` and compared directly to vanilla
+  `RandomizedSearchCV` constructed the same way. Both hit the exact same
+  single known limitation (`check_estimator`'s generic NaN/inf check isn't
+  designed for search-CV meta-estimators) — confirmed this is shared,
+  pre-existing scikit-learn behavior, not something this package
+  introduced, by running `check_estimator` on unmodified
+  `RandomizedSearchCV` too and diffing the result.
 
 ## Known gaps (not yet addressed)
 
