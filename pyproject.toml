@@ -22,7 +22,8 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7.0"]
+test = ["pytest>=7.0", "pytest-cov>=4.0"]
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "ruff>=0.4", "build", "twine"]
 
 [tool.setuptools.packages.find]
 include = ["dedup_search_cv*"]

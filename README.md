@@ -4,6 +4,13 @@
 
 # dedup-search-cv
 
+[![CI](https://github.com/Am-berneal/dedup-search-cv/actions/workflows/ci.yml/badge.svg)](https://github.com/Am-berneal/dedup-search-cv/actions/workflows/ci.yml)
+[![Lint](https://github.com/Am-berneal/dedup-search-cv/actions/workflows/lint.yml/badge.svg)](https://github.com/Am-berneal/dedup-search-cv/actions/workflows/lint.yml)
+[![codecov](https://codecov.io/gh/Am-berneal/dedup-search-cv/branch/main/graph/badge.svg)](https://codecov.io/gh/Am-berneal/dedup-search-cv)
+[![PyPI](https://img.shields.io/pypi/v/dedup-search-cv.svg)](https://pypi.org/project/dedup-search-cv/)
+[![Python versions](https://img.shields.io/pypi/pyversions/dedup-search-cv.svg)](https://pypi.org/project/dedup-search-cv/)
+[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD--3--Clause-blue.svg)](LICENSE)
+
 A small, dependency-light, drop-in replacement for scikit-learn's
 `RandomizedSearchCV` that skips evaluating duplicate sampled hyperparameter
 combinations.
@@ -138,8 +145,9 @@ savings depending on the space).
 ## Development
 
 ```bash
-pip install -e ".[test]"
-pytest tests/ -v
+pip install -e ".[dev]"
+pytest tests/ -v --cov=dedup_search_cv
+ruff check . && ruff format --check .
 python examples/example_usage.py
 ```
 
@@ -207,6 +215,26 @@ guard), these pull in extra dependencies but solve a bigger problem:
 
 This package intentionally does none of that — it's a narrow, zero-extra-
 dependency fix for one specific waste, not a tuning algorithm.
+
+## Project status
+
+`dedup-search-cv` is a young, single-maintainer project (currently
+`v0.1.0`). The core behavior — duplicate detection and skipping inside
+`_run_search` — is stable and covered by the test matrix across
+scikit-learn 1.2.2 through 1.9.x (see the CI badge above). Scope is
+intentionally narrow by design (see
+[Known gaps](#known-gaps-not-yet-addressed)): this is not trying to grow
+into a general hyperparameter-tuning framework.
+
+## Support this project
+
+- ⭐ **Star this repository** to help others discover it
+- 👀 **Watch releases** to get notified when new versions ship
+- 🐛 **Report bugs or request features** via
+  [GitHub Issues](https://github.com/Am-berneal/dedup-search-cv/issues)
+- 🛠️ **Contribute** code, tests, or documentation — see
+  [`CONTRIBUTING.md`](CONTRIBUTING.md) for dev setup and the
+  in-scope/out-of-scope list
 
 ## License
 
