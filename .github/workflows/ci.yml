@@ -47,13 +47,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install "${{ matrix.numpy-constraint }}" "scikit-learn==${{ matrix.sklearn-version }}"
           pip install -e ".[test]" --no-deps
-          pip install scipy pytest
+          pip install scipy pytest pytest-cov
 
       - name: Run test suite
-        run: pytest tests/ -v
+        run: pytest tests/ -v --cov=dedup_search_cv --cov-report=xml --cov-report=term-missing
 
       - name: Run doctest on the public API
         run: python -m doctest dedup_search_cv/_search.py -v
 
       - name: Run benchmark example (smoke test)
         run: python examples/example_usage.py
+
+      - name: Upload coverage to Codecov
+        if: matrix.python-version == '3.11' && matrix.sklearn-version == '1.5.*'
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage.xml
+          fail_ci_if_error: false
