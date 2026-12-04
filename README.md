@@ -89,11 +89,18 @@ wrapper library from scratch. Here's what was actually checked, not assumed:
 ## Install
 
 ```bash
-pip install -e .
+pip install dedup-search-cv
 ```
 
-(Not published to PyPI — this is a project artifact, not a maintained
-package. Fork and rename it if you want to publish it yourself.)
+Not yet published to PyPI as of this writing — `pip install dedup-search-cv`
+will work once a release is tagged and `.github/workflows/publish.yml` runs
+(see [`CONTRIBUTING.md`](CONTRIBUTING.md)). Until then, install from source:
+
+```bash
+git clone https://github.com/Am-berneal/dedup-search-cv.git
+cd dedup-search-cv
+pip install -e .
+```
 
 ## API
 
