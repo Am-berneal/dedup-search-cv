@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # scikit-learn only ships wheels for a subset of Python versions per
+        # release, so this is an explicit list of real, installable
+        # (python, sklearn, numpy) combinations -- not a full cross-product
+        # of python-version x sklearn-version, which includes combinations
+        # that don't exist (e.g. sklearn 1.2.x has no wheel for Python 3.12+).
+        # Verified locally before committing this matrix: sklearn==1.2.2
+        # requires numpy<2 for ABI compatibility, or it fails at import time
+        # with "numpy.dtype size changed" rather than a clean error.
+        include:
+          - python-version: "3.9"
+            sklearn-version: "1.2.2"
+            numpy-constraint: "numpy<2"
+          - python-version: "3.11"
+            sklearn-version: "1.2.2"
+            numpy-constraint: "numpy<2"
+          - python-version: "3.11"
+            sklearn-version: "1.5.*"
+            numpy-constraint: "numpy"
+          - python-version: "3.13"
+            sklearn-version: "1.9.*"
+            numpy-constraint: "numpy"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and test/benchmark dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "${{ matrix.numpy-constraint }}" "scikit-learn==${{ matrix.sklearn-version }}"
+          pip install -e ".[test]" --no-deps
+          pip install scipy pytest
+
+      - name: Run test suite
+        run: pytest tests/ -v
+
+      - name: Run doctest on the public API
+        run: python -m doctest dedup_search_cv/_search.py -v
+
+      - name: Run benchmark example (smoke test)
+        run: python examples/example_usage.py
