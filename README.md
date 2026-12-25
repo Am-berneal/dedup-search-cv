@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo-wordmark.png" alt="dedup-search-cv logo" width="480">
+  <img src="https://raw.githubusercontent.com/Am-berneal/dedup-search-cv/main/assets/logo-wordmark.png" alt="dedup-search-cv logo" width="480">
 </p>
 
 # dedup-search-cv
@@ -140,7 +140,7 @@ parameters given as `scipy.stats.randint` distributions, `n_iter=100`,
 `cv=5`, decision tree on a synthetic 300-sample dataset):
 
 <p align="center">
-  <img src="assets/benchmark-chart.png" alt="Bar chart: RandomizedSearchCV 500 fits, DedupRandomizedSearchCV default 345 fits (31% fewer), enforce_n_iter_unique=True 500 fits" width="560">
+  <img src="https://raw.githubusercontent.com/Am-berneal/dedup-search-cv/main/assets/benchmark-chart.png" alt="Bar chart: RandomizedSearchCV 500 fits, DedupRandomizedSearchCV default 345 fits (31% fewer), enforce_n_iter_unique=True 500 fits" width="560">
 </p>
 
 | | candidates evaluated | total model fits | best_score_ |
