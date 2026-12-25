@@ -11,6 +11,8 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/dedup-search-cv.svg)](https://pypi.org/project/dedup-search-cv/)
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD--3--Clause-blue.svg)](LICENSE)
 
+**[Try it on PyPI →](https://pypi.org/project/dedup-search-cv/)** &nbsp;|&nbsp; `pip install dedup-search-cv`
+
 A small, dependency-light, drop-in replacement for scikit-learn's
 `RandomizedSearchCV` that skips evaluating duplicate sampled hyperparameter
 combinations.
@@ -88,13 +90,13 @@ wrapper library from scratch. Here's what was actually checked, not assumed:
 
 ## Install
 
+Available on PyPI — **[dedup-search-cv on PyPI](https://pypi.org/project/dedup-search-cv/)**:
+
 ```bash
 pip install dedup-search-cv
 ```
 
-Not yet published to PyPI as of this writing — `pip install dedup-search-cv`
-will work once a release is tagged and `.github/workflows/publish.yml` runs
-(see [`CONTRIBUTING.md`](CONTRIBUTING.md)). Until then, install from source:
+Or install the latest development version from source:
 
 ```bash
 git clone https://github.com/Am-berneal/dedup-search-cv.git
@@ -248,6 +250,7 @@ into a general hyperparameter-tuning framework.
 
 ## Support this project
 
+- 📦 **[Try it on PyPI](https://pypi.org/project/dedup-search-cv/)** — `pip install dedup-search-cv`
 - ⭐ **Star this repository** to help others discover it
 - 👀 **Watch releases** to get notified when new versions ship
 - 🐛 **Report bugs or request features** via

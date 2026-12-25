@@ -8,7 +8,7 @@ Contributions that keep it that way are welcome.
 1. **Read `README.md`'s "Why this exists" section first.** It documents what
    was actually verified vs. assumed when this was built, including the
    scope note that this only helps distribution-based (not plain-list)
-   search spaces — see `sklearn.model_selection.ParameterSampler`. If your
+   search spaces -- see `sklearn.model_selection.ParameterSampler`. If your
    change touches that boundary, verify against the current scikit-learn
    source rather than assuming prior behavior still holds; scikit-learn's
    internals here have changed across versions before (e.g. the
@@ -20,7 +20,7 @@ Contributions that keep it that way are welcome.
 ## Development setup
 
 ```bash
-git clone <this repo>
+git clone https://github.com/Am-berneal/dedup-search-cv.git
 cd dedup-search-cv
 pip install -e ".[test]"
 pytest tests/ -v
@@ -31,7 +31,7 @@ python examples/example_usage.py
 ## Testing against multiple scikit-learn versions locally
 
 CI (`.github/workflows/ci.yml`) tests against several (Python, scikit-learn)
-combinations, not a full cross-product — scikit-learn doesn't ship wheels
+combinations, not a full cross-product -- scikit-learn doesn't ship wheels
 for every Python version on every release. If you want to reproduce one
 combination locally, e.g. the oldest supported one:
 
@@ -53,10 +53,10 @@ In scope:
   attributes for additional insight).
 
 Out of scope (see README's "Alternatives" section):
-- Smarter search strategies (Bayesian optimization, bandits, etc.) — that's
+- Smarter search strategies (Bayesian optimization, bandits, etc.) -- that's
   a fundamentally bigger project with its own dependencies, not a fit for
   this package's "zero extra dependencies" design goal.
-- Anything that requires changing scikit-learn itself — if what you want
+- Anything that requires changing scikit-learn itself -- if what you want
   requires a core change, it belongs in a scikit-learn core PR instead,
   and you should check scikit-learn's own issue tracker and open PRs first
   to make sure it isn't already in progress there (see the discovery
